@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piriquituxos — Assembleia Geral de Acionistas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta oficial Piriquituxos */
+    --azul:#B8D4F0;        /* Azul do Pedrinho */
+    --verde:#B8D8D4;       /* Verde Tuxo */
+    --amarelo:#E8D080;     /* Amarelo do Rafa */
+    --rosa:#E8C4CC;        /* Rosa da Bibi */
+    --creme:#FFF0D5;       /* Creme Piriquitinho */
+    --marrom:#A88A77;      /* Marrom da Bebella */
+    /* Versões mais profundas p/ texto e números legíveis */
+    --azul-ink:#3E6E9E;
+    --verde-ink:#3A857C;
+    --amarelo-ink:#B0892E;
+    --rosa-ink:#C77B8A;
+    --ink:#5A4A3F;         /* texto base */
+    --ink-soft:#8C7867;
+    --bg:#FFF8EC;
+    --card:#FFFFFF;
+    --accent:var(--verde-ink);
+    --accent-soft:var(--verde);
+    --pos:#3A857C;
+    --neg:#C77B8A;
+    --shadow:0 18px 50px -22px rgba(90,74,63,.35);
+    --radius:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Quicksand',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Deck shell ---------- */
+  .deck{position:fixed;inset:0;overflow:hidden}
+  .track{display:flex;height:100%;transition:transform .55s cubic-bezier(.7,.05,.2,1)}
+  .slide{
+    min-width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(20px,4vw,64px);
+    position:relative;overflow:hidden;
+  }
+  .stage{
+    width:min(1040px,100%);max-height:100%;
+    position:relative;z-index:2;
+  }
+
+  /* decorative soft blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.5;z-index:1;pointer-events:none}
+  .b1{width:340px;height:340px;background:var(--azul);top:-120px;right:-90px}
+  .b2{width:280px;height:280px;background:var(--rosa);bottom:-110px;left:-80px}
+  .b3{width:180px;height:180px;background:var(--amarelo);bottom:60px;right:8%;opacity:.35}
+
+  /* ---------- Typo helpers ---------- */
+  .eyebrow{
+    font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--marrom);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px;opacity:.6}
+  h1{font-size:clamp(2.2rem,5.2vw,4.2rem);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.6vw,2.8rem);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+  .lead{font-size:clamp(1rem,1.5vw,1.18rem);font-weight:500;color:var(--ink-soft);line-height:1.55;max-width:60ch}
+  .muted{color:var(--ink-soft)}
+  .ph{color:#B6A595;font-weight:400;font-style:italic;line-height:1.7}
+
+  /* ---------- Bird mark ---------- */
+  .bird{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+
+  /* ---------- Capa ---------- */
+  .cover{text-align:center}
+  .cover .mark{width:clamp(72px,9vw,110px);height:auto;color:var(--verde-ink);margin:0 auto 22px}
+  .cover h1{margin-bottom:6px}
+  .cover .wordmark{font-weight:700;letter-spacing:.02em}
+  .cover .sub{font-size:clamp(1.05rem,2vw,1.5rem);font-weight:600;color:var(--marrom);margin-top:14px}
+  .slogan{
+    display:inline-block;margin-top:26px;padding:11px 26px;border-radius:999px;
+    background:var(--creme);color:var(--ink);font-weight:600;font-size:1rem;
+    box-shadow:inset 0 0 0 2px rgba(168,138,119,.25);
+  }
+  .cover .foot{margin-top:30px;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
+  .palette-row{display:flex;gap:10px;justify-content:center;margin-top:26px}
+  .palette-row span{width:30px;height:30px;border-radius:10px;box-shadow:0 4px 12px -4px rgba(90,74,63,.4)}
+
+  /* ---------- Section divider ---------- */
+  .divider{text-align:center}
+  .divider .num{font-size:clamp(4rem,12vw,8rem);font-weight:700;color:var(--accent-soft);line-height:.9}
+  .divider h1{color:var(--accent)}
+
+  /* ---------- Generic content grid ---------- */
+  .grid{display:grid;gap:18px;margin-top:26px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:24px 26px;
+    box-shadow:var(--shadow);border:2px solid rgba(168,138,119,.12);
+  }
+  .card .label{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+
+  /* mvv */
+  .mvv .card{border-top:6px solid var(--accent-soft)}
+  .values-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .values-list li{background:var(--creme);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+
+  /* ---------- FINANÇAS ---------- */
+  .fin .eyebrow{color:var(--verde-ink)}
+  .figrow{display:grid;gap:16px;margin-top:24px}
+  .stat{
+    background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow);
+    border:2px solid rgba(168,138,119,.12);
+  }
+  .stat .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .fig{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:700;line-height:1;letter-spacing:-.01em}
+  .fig.azul{color:var(--azul-ink)} .fig.verde{color:var(--verde-ink)}
+  .fig.amarelo{color:var(--amarelo-ink)} .fig.rosa{color:var(--rosa-ink)}
+  .fig.pos{color:var(--pos)} .fig.neg{color:var(--neg)}
+  .stat .note{font-size:.86rem;font-weight:500;color:var(--ink-soft);margin-top:8px}
+
+  /* DRE table */
+  .dre{width:100%;border-collapse:collapse;margin-top:18px;font-weight:500;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .dre td{padding:11px 22px;border-bottom:1px solid rgba(168,138,119,.14);font-size:clamp(.92rem,1.4vw,1.05rem)}
+  .dre tr:last-child td{border-bottom:none}
+  .dre td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .dre .sub td{color:var(--ink-soft);font-size:.9rem}
+  .dre .total td{background:var(--creme);font-weight:700}
+  .dre .hero td{background:var(--verde);font-weight:700;font-size:1.1rem}
+  .dre .hero td:last-child{color:var(--verde-ink)}
+  .neg-v{color:var(--neg)}
+
+  /* Balanço */
+  .bal{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .bal .col{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow);border:2px solid rgba(168,138,119,.12)}
+  .bal h3{font-size:1rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+  .bal .azul-h{color:var(--azul-ink)} .bal .rosa-h{color:var(--rosa-ink)}
+  .bal .line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(168,138,119,.2);font-weight:500;font-size:.96rem}
+  .bal .line.t{border-bottom:none;border-top:2px solid rgba(168,138,119,.3);margin-top:6px;font-weight:700}
+  .bal .line b{font-variant-numeric:tabular-nums}
+  .balcheck{grid-column:1/-1;text-align:center;background:var(--verde);color:var(--verde-ink);font-weight:700;padding:12px;border-radius:16px}
+
+  /* Rentabilidade hero */
+  .renta{text-align:center}
+  .arrow-row{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);margin:14px 0 8px;flex-wrap:wrap}
+  .price{display:flex;flex-direction:column;gap:6px}
+  .price .v{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;line-height:.9}
+  .price .l{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .price.from .v{color:var(--marrom)}
+  .price.to .v{color:var(--verde-ink)}
+  .arrowmark{font-size:clamp(2rem,5vw,3.4rem);color:var(--amarelo-ink);font-weight:700}
+  .renta .badges{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .badge{padding:12px 28px;border-radius:999px;font-weight:700;font-size:clamp(1.1rem,2.4vw,1.6rem)}
+  .badge.gold{background:var(--amarelo);color:var(--amarelo-ink)}
+  .badge.green{background:var(--verde);color:var(--verde-ink)}
+  .renta .kicker{margin-top:22px;font-size:clamp(1rem,1.7vw,1.25rem);font-weight:600;color:var(--ink)}
+  .renta .kicker b{color:var(--verde-ink)}
+
+  /* Metas vs realizado */
+  .metas{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
+  .meta{background:var(--card);border-radius:22px;padding:20px 24px;box-shadow:var(--shadow);border:2px solid rgba(168,138,119,.12)}
+  .meta .mt{font-weight:700;font-size:1rem;margin-bottom:12px}
+  .meta .vals{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .meta .plan{color:var(--ink-soft);font-weight:600}
+  .meta .real{color:var(--verde-ink);font-weight:700;font-size:1.5rem}
+  .bar{height:12px;border-radius:999px;background:var(--creme);overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--amarelo));border-radius:999px}
+  .meta .pct{margin-top:8px;font-weight:700;color:var(--amarelo-ink);font-size:.95rem;text-align:right}
+
+  /* Encerramento */
+  .close-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .big-num{background:var(--card);border-radius:22px;padding:26px;box-shadow:var(--shadow);border:2px solid rgba(168,138,119,.12);text-align:center}
+  .big-num .k{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+  .big-num .v{font-size:clamp(2rem,4vw,2.8rem);font-weight:700}
+  .big-num small{display:block;margin-top:8px;font-weight:600;color:var(--ink-soft);font-size:.82rem}
+
+  /* thanks */
+  .thanks{text-align:center}
+  .thanks .mark{width:clamp(64px,8vw,96px);color:var(--rosa-ink);margin:0 auto 20px}
+
+  /* ---------- Controls ---------- */
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--verde-ink);z-index:50;transition:width .4s ease;border-radius:0 4px 4px 0}
+  .nav{position:fixed;bottom:22px;right:26px;z-index:50;display:flex;align-items:center;gap:10px}
+  .nav button{
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+    font-size:1.3rem;font-family:inherit;display:grid;place-items:center;transition:transform .15s,background .15s;
+  }
+  .nav button:hover{background:var(--creme);transform:translateY(-2px)}
+  .nav button:focus-visible{outline:3px solid var(--azul-ink);outline-offset:2px}
+  .counter{position:fixed;bottom:30px;left:26px;z-index:50;font-weight:700;font-size:.9rem;color:var(--ink-soft)}
+  .counter b{color:var(--ink)}
+  .hint{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:50;font-size:.8rem;color:var(--ink-soft);font-weight:500;opacity:.8}
+
+  @media (max-width:720px){
+    .g2,.g3,.bal,.metas,.close-grid{grid-template-columns:1fr}
+    .hint{display:none}
+    .dre td{padding:9px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .track{transition:none}
+    .nav button{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="deck">
+  <div class="track" id="track">
+
+    <!-- 1. CAPA -->
+    <section class="slide" data-accent="verde">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage cover">
+        <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M44 14c8 0 14 6 14 15 0 12-10 22-24 22-12 0-22-8-22-20 0-3 1-6 3-8-3-1-6-4-7-8 5 1 9 2 12 5 2-6 7-10 13-10 4 0 7 2 9 5 3-3 6-5 9-5-1 3-3 6-5 7 2 .9 4 .9 5 0z" fill="currentColor"/>
+          <circle cx="40" cy="26" r="3" fill="#FFF8EC"/>
+          <path d="M52 30c3 0 6 1 8 3-3 1-6 1-9 0z" fill="#E8D080"/>
+        </svg>
+        <h1 class="wordmark">Piriquituxos</h1>
+        <p class="sub">Assembleia Geral de Acionistas · Jornada 13</p>
+        <div class="slogan">"O melhor presente para quem você ama!"</div>
+        <p class="foot">Colégio Marista Champagnat · Porto Alegre, RS<br>JA Miniempresa 2026 · 26 de junho de 2026</p>
+        <div class="palette-row" aria-hidden="true">
+          <span style="background:var(--azul)"></span>
+          <span style="background:var(--verde)"></span>
+          <span style="background:var(--amarelo)"></span>
+          <span style="background:var(--rosa)"></span>
+          <span style="background:var(--marrom)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MISSÃO / VISÃO / VALORES -->
+    <section class="slide mvv" data-accent="azul">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Quem somos</span>
+        <h2>Missão, Visão & Valores</h2>
+        <div class="grid g3">
+          <div class="card">
+            <div class="label">Missão</div>
+            <p class="lead">Levar praticidade e alegria às pessoas por meio de bolsas térmicas funcionais, com designs que despertam acolhimento e tornam cada momento mais especial.</p>
+          </div>
+          <div class="card">
+            <div class="label">Visão</div>
+            <p class="lead">Ser referência no mercado do Rio Grande do Sul, inovando por meio de uma produção sustentável.</p>
+          </div>
+          <div class="card">
+            <div class="label">Valores</div>
+            <ul class="values-list">
+              <li>Sustentabilidade</li><li>Qualidade</li><li>Criatividade</li>
+              <li>Cuidado com o cliente</li><li>Ética</li><li>Inovação</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRESIDÊNCIA (placeholder) -->
+    <section class="slide" data-accent="amarelo">
+      <span class="blob b1"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Presidência · 5 min</span>
+        <h2>Trajetória da Miniempresa</h2>
+        <div class="grid g3">
+          <div class="card"><div class="label">Nossa história</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent porta, nibh vitae rutrum dignissim, lectus mauris.</p></div>
+          <div class="card"><div class="label">Organograma</div><p class="ph">Lorem ipsum dolor sit amet. Vivamus aliquet, nunc sed luctus vehicula, justo nibh tincidunt risus.</p></div>
+          <div class="card"><div class="label">Problemas & soluções</div><p class="ph">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p></div>
+        </div>
+        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pelo(a) Presidente</p>
+      </div>
+    </section>
+
+    <!-- 4. RH (placeholder) -->
+    <section class="slide" data-accent="rosa">
+      <span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Recursos Humanos</span>
+        <h2>Pessoas & Cultura</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label">Nº final de funcionários · Motivação</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur tempus urna at turpis condimentum lobortis.</p></div>
+          <div class="card"><div class="label">Folha de pagamento · Comissões</div><p class="ph">Lorem ipsum dolor sit amet. Aliquam erat volutpat. Pellentesque habitant morbi tristique senectus.</p></div>
+          <div class="card"><div class="label">Relação Achievers × Advisers</div><p class="ph">Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p></div>
+          <div class="card"><div class="label">Dificuldades superadas</div><p class="ph">Donec sollicitudin molestie malesuada. Nulla quis lorem ut libero malesuada feugiat.</p></div>
+        </div>
+        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de RH</p>
+      </div>
+    </section>
+
+    <!-- 5. PRODUÇÃO (placeholder) -->
+    <section class="slide" data-accent="verde">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Operações & Produção</span>
+        <h2>Como o produto nasce</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label">Composição do produto</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.</p></div>
+          <div class="card"><div class="label">Processo produtivo · Controle de qualidade</div><p class="ph">Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit.</p></div>
+          <div class="card"><div class="label">Relacionamento com fornecedores</div><p class="ph">Cras mattis consectetur purus sit amet fermentum. Integer posuere erat a ante.</p></div>
+          <div class="card"><div class="label">Quantidade total produzida</div><p class="ph">Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla non metus.</p></div>
+        </div>
+        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Produção</p>
+      </div>
+    </section>
+
+    <!-- 6. SUSTENTABILIDADE (placeholder) -->
+    <section class="slide" data-accent="azul">
+      <span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Sustentabilidade</span>
+        <h2>Impacto consciente</h2>
+        <div class="grid g3">
+          <div class="card"><div class="label">Conscientização do grupo</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis.</p></div>
+          <div class="card"><div class="label">Destinação de resíduos</div><p class="ph">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p></div>
+          <div class="card"><div class="label">Capitalismo consciente</div><p class="ph">Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus porta ac consectetur.</p></div>
+        </div>
+        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Sustentabilidade</p>
+      </div>
+    </section>
+
+    <!-- 7. MARKETING (placeholder) -->
+    <section class="slide" data-accent="rosa">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Marketing</span>
+        <h2>Como vendemos</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label">Preço de venda · Margem de lucro</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare.</p></div>
+          <div class="card"><div class="label">Estratégias & promoções</div><p class="ph">Cum sociis natoque penatibus et magnis dis parturient montes nascetur ridiculus mus.</p></div>
+          <div class="card"><div class="label">Ranking de vendedores</div><p class="ph">Maecenas sed diam eget risus varius blandit sit amet non magna.</p></div>
+          <div class="card"><div class="label">Principais clientes · Metas</div><p class="ph">Duis mollis est non commodo luctus nisi erat porttitor ligula eget lacinia.</p></div>
+        </div>
+        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Marketing</p>
+      </div>
+    </section>
+
+    <!-- 8. FINANÇAS - DIVISOR -->
+    <section class="slide divider fin" data-accent="verde">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <div class="num">$</div>
+        <span class="eyebrow" style="justify-content:center">Diretoria de Finanças</span>
+        <h1>Os números da jornada</h1>
+        <p class="lead" style="margin:14px auto 0">Capital, fluxo, custos, ponto de equilíbrio, rentabilidade, DRE, balanço e doação — com total transparência.</p>
+      </div>
+    </section>
+
+    <!-- 9. CAPITAL SOCIAL -->
+    <section class="slide fin" data-accent="azul">
+      <span class="blob b1"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Capital Social</span>
+        <h2>De onde partimos</h2>
+        <div class="figrow g3" style="display:grid">
+          <div class="stat"><div class="k">Ações emitidas</div><div class="fig azul">100</div><div class="note">vendidas integralmente</div></div>
+          <div class="stat"><div class="k">Valor da ação</div><div class="fig azul">R$ 12,00</div><div class="note">valor recomendado: R$ 11,97</div></div>
+          <div class="stat"><div class="k">Capital arrecadado</div><div class="fig azul">R$ 1.200,00</div><div class="note">100 acionistas · 1 ação cada</div></div>
+        </div>
+        <p class="lead" style="margin-top:22px">Esse foi o combustível inicial da Piriquituxos — o dinheiro que tornou possível comprar insumos, produzir e começar a vender.</p>
+      </div>
+    </section>
+
+    <!-- 10. DRE -->
+    <section class="slide fin" data-accent="verde">
+      <span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Demonstrativo de Resultados</span>
+        <h2>Quanto entrou, quanto sobrou</h2>
+        <table class="dre">
+          <tr><td>Receita Bruta de Vendas</td><td>R$ 9.200,00</td></tr>
+          <tr class="sub"><td>(−) Impostos 20%</td><td class="neg-v">−R$ 1.840,00</td></tr>
+          <tr class="total"><td>= Receita Líquida</td><td>R$ 7.360,00</td></tr>
+          <tr class="sub"><td>(−) Custos de Produção (CMD)</td><td class="neg-v">−R$ 3.449,58</td></tr>
+          <tr class="total"><td>= Lucro Bruto</td><td>R$ 3.910,42</td></tr>
+          <tr class="sub"><td>(−) Despesas Operacionais</td><td class="neg-v">−R$ 408,52</td></tr>
+          <tr class="sub"><td>(−) Outras despesas</td><td class="neg-v">−R$ 191,90</td></tr>
+          <tr class="total"><td>= Resultado Operacional</td><td>R$ 3.310,00</td></tr>
+          <tr class="sub"><td>(−) IR + CSLL (24%)</td><td class="neg-v">−R$ 794,40</td></tr>
+          <tr class="hero"><td>= Lucro Líquido</td><td>R$ 2.515,60</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. BALANÇO -->
+    <section class="slide fin" data-accent="azul">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Balanço Patrimonial</span>
+        <h2>Conta fechada e equilibrada</h2>
+        <div class="bal">
+          <div class="col">
+            <h3 class="azul-h">Ativo</h3>
+            <div class="line"><span>Caixa</span><b>R$ 3.633,89</b></div>
+            <div class="line"><span>Estoque de matéria-prima</span><b>R$ 81,71</b></div>
+            <div class="line t"><span>Total</span><b>R$ 3.715,60</b></div>
+          </div>
+          <div class="col">
+            <h3 class="rosa-h">Passivo + Patrimônio Líquido</h3>
+            <div class="line"><span>Passivo (dívidas)</span><b>R$ 0,00</b></div>
+            <div class="line"><span>Capital Social</span><b>R$ 1.791,37</b></div>
+            <div class="line"><span>Resultado do Exercício</span><b>R$ 1.924,22</b></div>
+            <div class="line t"><span>Total</span><b>R$ 3.715,60</b></div>
+          </div>
+          <div class="balcheck">✓ Ativo = Passivo — as contas batem ao centavo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. PONTO DE EQUILÍBRIO -->
+    <section class="slide fin" data-accent="amarelo">
+      <span class="blob b3"></span><span class="blob b1"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Ponto de Equilíbrio</span>
+        <h2>A partir daqui, tudo é lucro</h2>
+        <div class="figrow g3" style="display:grid">
+          <div class="stat"><div class="k">Preço de venda</div><div class="fig amarelo">R$ 40,00</div></div>
+          <div class="stat"><div class="k">Custo por unidade</div><div class="fig amarelo">R$ 23,18</div><div class="note">CMD + custos variáveis</div></div>
+          <div class="stat"><div class="k">Margem de contribuição</div><div class="fig pos">R$ 16,82</div><div class="note">por unidade vendida</div></div>
+        </div>
+        <div class="figrow g2" style="display:grid;margin-top:16px">
+          <div class="stat"><div class="k">Ponto de equilíbrio</div><div class="fig amarelo">25 unidades</div><div class="note">para cobrir todos os custos fixos</div></div>
+          <div class="stat"><div class="k">Unidades vendidas</div><div class="fig pos">230 unidades</div><div class="note">9× acima do ponto de equilíbrio</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. RENTABILIDADE (HERO) -->
+    <section class="slide fin renta" data-accent="verde">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow" style="justify-content:center">Finanças · Rentabilidade das Ações</span>
+        <h2>O investimento que triplicou</h2>
+        <div class="arrow-row">
+          <div class="price from"><span class="v">R$ 12</span><span class="l">investiu</span></div>
+          <span class="arrowmark">→</span>
+          <div class="price to"><span class="v">R$ 36,34</span><span class="l">recebe de volta</span></div>
+        </div>
+        <div class="badges">
+          <span class="badge gold">3,03× o valor</span>
+          <span class="badge green">+202,8% de rentabilidade</span>
+        </div>
+        <p class="kicker">Cada acionista lucrou <b>R$ 24,34</b> sobre o que investiu.</p>
+      </div>
+    </section>
+
+    <!-- 14. METAS VS REALIZADO -->
+    <section class="slide fin" data-accent="amarelo">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Metas × Realizado</span>
+        <h2>Superamos todas as metas</h2>
+        <div class="metas">
+          <div class="meta">
+            <div class="mt">Receita</div>
+            <div class="vals"><span class="plan">Meta R$ 6.640</span><span class="real">R$ 9.200</span></div>
+            <div class="bar"><i style="width:100%"></i></div><div class="pct">139% da meta</div>
+          </div>
+          <div class="meta">
+            <div class="mt">Lucro líquido</div>
+            <div class="vals"><span class="plan">Meta R$ 1.809</span><span class="real">R$ 2.516</span></div>
+            <div class="bar"><i style="width:100%"></i></div><div class="pct">139% da meta</div>
+          </div>
+          <div class="meta">
+            <div class="mt">Valor da ação</div>
+            <div class="vals"><span class="plan">Meta R$ 30</span><span class="real">R$ 36,34</span></div>
+            <div class="bar"><i style="width:100%"></i></div><div class="pct">121% da meta</div>
+          </div>
+          <div class="meta">
+            <div class="mt">Rentabilidade</div>
+            <div class="vals"><span class="plan">Meta 150%</span><span class="real">203%</span></div>
+            <div class="bar"><i style="width:100%"></i></div><div class="pct">135% da meta</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. ENCERRAMENTO: DOAÇÃO + DEVOLUÇÃO -->
+    <section class="slide fin" data-accent="rosa">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Finanças · Encerramento</span>
+        <h2>Devolução & Impacto Social</h2>
+        <div class="close-grid">
+          <div class="big-num">
+            <div class="k">Devolução aos acionistas</div>
+            <div class="v" style="color:var(--verde-ink)">R$ 3.633,89</div>
+            <small>100 cheques de R$ 36,34 · mediante entrega do certificado</small>
+          </div>
+          <div class="big-num">
+            <div class="k">Doação à instituição</div>
+            <div class="v" style="color:var(--rosa-ink)">R$ 2.745,64</div>
+            <small>impostos + encargos sociais · + doação de matéria-prima excedente</small>
+          </div>
+        </div>
+        <p class="lead" style="margin-top:20px">A empresa encerra com o caixa zerado e nenhuma dívida: <b style="color:var(--verde-ink)">todo recurso foi distribuído</b> entre acionistas e a comunidade.</p>
+      </div>
+    </section>
+
+    <!-- 16. AGRADECIMENTO -->
+    <section class="slide thanks" data-accent="rosa">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M44 14c8 0 14 6 14 15 0 12-10 22-24 22-12 0-22-8-22-20 0-3 1-6 3-8-3-1-6-4-7-8 5 1 9 2 12 5 2-6 7-10 13-10 4 0 7 2 9 5 3-3 6-5 9-5-1 3-3 6-5 7 2 .9 4 .9 5 0z" fill="currentColor"/>
+          <circle cx="40" cy="26" r="3" fill="#FFF8EC"/>
+        </svg>
+        <h1>Obrigado!</h1>
+        <p class="lead" style="margin:14px auto 0">Por acreditarem na Piriquituxos desde o primeiro dia.</p>
+        <div class="slogan" style="margin-top:24px">"O melhor presente para quem você ama!"</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="counter">Slide <b id="cur">1</b> / <span id="tot">16</span></div>
+<div class="hint">← →  para navegar</div>
+<div class="nav">
+  <button id="prev" aria-label="Slide anterior">‹</button>
+  <button id="next" aria-label="Próximo slide">›</button>
+</div>
+
+<script>
+  const track=document.getElementById('track');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let i=0;
+  const accents={
+    azul:['#3E6E9E','#B8D4F0'],verde:['#3A857C','#B8D8D4'],
+    amarelo:['#B0892E','#E8D080'],rosa:['#C77B8A','#E8C4CC']
+  };
+  document.getElementById('tot').textContent=total;
+
+  function go(n){
+    i=Math.max(0,Math.min(total-1,n));
+    track.style.transform=`translateX(-${i*100}%)`;
+    document.getElementById('cur').textContent=i+1;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const a=slides[i].dataset.accent;
+    if(a&&accents[a]){
+      document.documentElement.style.setProperty('--accent',accents[a][0]);
+      document.documentElement.style.setProperty('--accent-soft',accents[a][1]);
+    }
+  }
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(total-1);}
+  });
+  // swipe (touch)
+  let x0=null;
+  track.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  track.addEventListener('touchend',e=>{
+    if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50)go(dx<0?i+1:i-1);x0=null;
+  },{passive:true});
+  go(0);
+</script>
+</body>
+</html>
