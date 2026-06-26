@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@escobarpython</title>
+<title>Piriquituxos — Assembleia Geral de Acionistas 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -185,6 +185,64 @@
   .thanks{text-align:center}
   .thanks .mark{width:clamp(64px,8vw,96px);color:var(--rosa-ink);margin:0 auto 20px}
 
+  /* ---------- Presidência: timeline ---------- */
+  .timeline{position:relative;margin-top:30px;padding-left:6px}
+  .timeline::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:3px;background:var(--amarelo);border-radius:3px}
+  .tl-item{position:relative;padding:0 0 22px 48px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:5px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--card);border:3px solid var(--amarelo-ink);box-shadow:0 2px 8px -2px rgba(90,74,63,.4)}
+  .tl-when{font-weight:700;color:var(--amarelo-ink);font-size:.92rem;letter-spacing:.02em}
+  .tl-what{font-weight:600;font-size:clamp(.98rem,1.5vw,1.12rem);margin-top:2px}
+  .tl-what b{color:var(--verde-ink)}
+
+  /* ---------- Presidência: organograma ---------- */
+  .org{display:flex;flex-direction:column;align-items:center;margin-top:26px;gap:0}
+  .org-top{background:var(--amarelo);color:var(--amarelo-ink);font-weight:700;padding:14px 34px;border-radius:18px;box-shadow:var(--shadow);font-size:1.15rem;text-align:center}
+  .org-top small{display:block;font-weight:600;color:var(--ink-soft);font-size:.78rem;margin-top:2px}
+  .org-stem{width:3px;height:26px;background:var(--marrom);opacity:.4}
+  .org-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .org-node{background:var(--card);border:2px solid rgba(168,138,119,.18);border-radius:16px;padding:13px 18px;text-align:center;box-shadow:var(--shadow);min-width:130px}
+  .org-node .role{font-weight:700;font-size:.96rem}
+  .org-node .who{font-weight:500;color:var(--ink-soft);font-size:.82rem;margin-top:3px}
+  .org-node.fin{border-color:var(--verde-ink);background:var(--verde)}
+  .org-base{margin-top:22px;background:var(--creme);border-radius:16px;padding:14px 22px;text-align:center;font-weight:600;width:100%}
+  .org-base b{color:var(--amarelo-ink);font-size:1.2rem}
+
+  /* problemas & soluções */
+  .ps{display:grid;gap:16px;margin-top:24px}
+  .ps-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);border:2px solid rgba(168,138,119,.12);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .ps-card .p{padding:18px 22px;background:#FBE9E3}
+  .ps-card .s{padding:18px 22px}
+  .ps-card .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+  .ps-card .p .tag{color:var(--rosa-ink)}
+  .ps-card .s .tag{color:var(--verde-ink)}
+  .ps-card p{font-weight:500;font-size:.95rem;line-height:1.45}
+  @media (max-width:720px){.ps-card{grid-template-columns:1fr}}
+
+  /* ---------- Produção: image slots ---------- */
+  .imgslot{background:repeating-linear-gradient(135deg,#F3EADF,#F3EADF 12px,#EFE3D3 12px,#EFE3D3 24px);border:2px dashed var(--marrom);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;color:var(--marrom);font-weight:600;text-align:center;padding:16px;gap:6px}
+  .imgslot .ic{font-size:1.8rem;opacity:.7}
+  .imgslot small{font-weight:500;color:var(--ink-soft);font-size:.78rem}
+  .topic-tag{display:inline-block;background:var(--verde);color:var(--verde-ink);font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+
+  /* ---------- Sustentabilidade: prose ---------- */
+  .sust-card .label{color:var(--azul-ink)}
+  .sust-card p{font-weight:500;font-size:.96rem;line-height:1.5;color:var(--ink)}
+  .donate-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .donate-chip{background:var(--creme);border-radius:14px;padding:10px 16px;font-weight:600;font-size:.9rem;flex:1;min-width:200px;border-left:4px solid var(--rosa-ink)}
+
+  /* ---------- Marketing: podium ---------- */
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:24px}
+  .pod{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .pod .who{font-weight:700;font-size:1rem;text-align:center}
+  .pod .units{font-weight:500;color:var(--ink-soft);font-size:.85rem}
+  .pod .bar{width:clamp(90px,16vw,150px);border-radius:16px 16px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:14px;font-weight:700;font-size:1.6rem;color:#fff;box-shadow:var(--shadow)}
+  .pod.p1 .bar{height:170px;background:linear-gradient(180deg,var(--amarelo-ink),var(--amarelo))}
+  .pod.p2 .bar{height:125px;background:linear-gradient(180deg,#9DB8C9,var(--azul))}
+  .pod.p3 .bar{height:95px;background:linear-gradient(180deg,var(--marrom),#C9B3A2)}
+  .mkt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  @media (max-width:720px){.mkt-stats{grid-template-columns:1fr}}
+
   /* ---------- Controls ---------- */
   .progress{position:fixed;top:0;left:0;height:4px;background:var(--verde-ink);z-index:50;transition:width .4s ease;border-radius:0 4px 4px 0}
   .nav{position:fixed;bottom:22px;right:26px;z-index:50;display:flex;align-items:center;gap:10px}
@@ -265,18 +323,78 @@
       </div>
     </section>
 
-    <!-- 3. PRESIDÊNCIA (placeholder) -->
+    <!-- 3. PRESIDÊNCIA · Trajetória -->
     <section class="slide" data-accent="amarelo">
       <span class="blob b1"></span><span class="blob b3"></span>
       <div class="stage">
-        <span class="eyebrow">Presidência · 5 min</span>
-        <h2>Trajetória da Miniempresa</h2>
-        <div class="grid g3">
-          <div class="card"><div class="label">Nossa história</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent porta, nibh vitae rutrum dignissim, lectus mauris.</p></div>
-          <div class="card"><div class="label">Organograma</div><p class="ph">Lorem ipsum dolor sit amet. Vivamus aliquet, nunc sed luctus vehicula, justo nibh tincidunt risus.</p></div>
-          <div class="card"><div class="label">Problemas & soluções</div><p class="ph">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p></div>
+        <span class="eyebrow">Presidência · Trajetória</span>
+        <h2>De uma ideia a uma empresa</h2>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-dot"></span>
+            <div class="tl-when">O começo</div>
+            <div class="tl-what">Partimos de um problema real: a falta de <b>conforto</b> que as pessoas sentiam ao usar uma bolsa térmica comum. A Piriquituxos nasceu para levar conforto e acolhimento a quem passa por momentos difíceis.</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot"></span>
+            <div class="tl-when">5ª jornada · abril</div>
+            <div class="tl-what">Abrimos o capital: <b>100 ações vendidas</b> e R$ 1.200 levantados para começar a produzir.</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot"></span>
+            <div class="tl-when">7ª–10ª jornada · maio</div>
+            <div class="tl-what">Entramos na produção e nas primeiras vendas — feiras, redes sociais e Pix.</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot"></span>
+            <div class="tl-when">Nosso auge</div>
+            <div class="tl-what"><b>76 unidades vendidas em um único dia</b> na Feira de Miniempresas do Iguatemi — nosso melhor dia de vendas.</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot"></span>
+            <div class="tl-when">13ª jornada · hoje</div>
+            <div class="tl-what">Encerramos com <b>230 unidades vendidas</b> e todas as metas superadas.</div>
+          </div>
         </div>
-        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pelo(a) Presidente</p>
+      </div>
+    </section>
+
+    <!-- 3b. PRESIDÊNCIA · Organograma -->
+    <section class="slide" data-accent="amarelo">
+      <span class="blob b2"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Presidência · Organograma</span>
+        <h2>Quem fez acontecer</h2>
+        <div class="org">
+          <div class="org-top">Presidência<small>Rafael Magri</small></div>
+          <div class="org-stem"></div>
+          <div class="org-row">
+            <div class="org-node"><div class="role">RH</div><div class="who">Manuela Schutt</div></div>
+            <div class="org-node"><div class="role">Finanças</div><div class="who">Pedro</div></div>
+            <div class="org-node"><div class="role">Produção</div><div class="who">Isabella Richter</div></div>
+            <div class="org-node"><div class="role">Marketing</div><div class="who">Rafael Barbosa</div></div>
+            <div class="org-node"><div class="role">Sustentabilidade</div><div class="who">Beatriz Hoffmann</div></div>
+          </div>
+          <div class="org-base">Uma equipe de <b>16 Achievers</b> · 1 presidente · 5 diretorias · 10 colaboradores</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3c. PRESIDÊNCIA · Problemas e Soluções -->
+    <section class="slide" data-accent="amarelo">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="stage">
+        <span class="eyebrow">Presidência · Problemas & Soluções</span>
+        <h2>O que enfrentamos — e como resolvemos</h2>
+        <div class="ps">
+          <div class="ps-card">
+            <div class="p"><div class="tag">Problema</div><p>A demanda de produção foi alta — precisávamos dar conta de todos os pedidos sem deixar nada para trás.</p></div>
+            <div class="s"><div class="tag">Solução</div><p>Todas as diretorias se organizaram juntas, em especial Produção e Finanças, para atender a toda a demanda.</p></div>
+          </div>
+          <div class="ps-card">
+            <div class="p"><div class="tag">Problema</div><p>Manter tudo organizado financeiramente, do início ao fim, com total precisão.</p></div>
+            <div class="s"><div class="tag">Solução</div><p>Controle e auditoria financeira constantes pela diretoria de Finanças, com as contas batendo ao centavo.</p></div>
+          </div>
+          <div class="ps-card">
+            <div class="p"><div class="tag">Problema</div><p>Atingir as metas de venda que tínhamos definido lá no começo.</p></div>
+            <div class="s"><div class="tag">Solução</div><p>Trabalho conjunto com o Marketing — estratégia, divulgação e presença em feiras — que nos levou a superar todas as metas.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -296,50 +414,103 @@
       </div>
     </section>
 
-    <!-- 5. PRODUÇÃO (placeholder) -->
+    <!-- 5. PRODUÇÃO (tópicos + espaço p/ imagens) -->
     <section class="slide" data-accent="verde">
       <span class="blob b1"></span><span class="blob b2"></span>
       <div class="stage">
-        <span class="eyebrow">Operações & Produção</span>
+        <span class="eyebrow">Operações & Produção · Isabella Richter</span>
         <h2>Como o produto nasce</h2>
         <div class="grid g2">
-          <div class="card"><div class="label">Composição do produto</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.</p></div>
-          <div class="card"><div class="label">Processo produtivo · Controle de qualidade</div><p class="ph">Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit.</p></div>
-          <div class="card"><div class="label">Relacionamento com fornecedores</div><p class="ph">Cras mattis consectetur purus sit amet fermentum. Integer posuere erat a ante.</p></div>
-          <div class="card"><div class="label">Quantidade total produzida</div><p class="ph">Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla non metus.</p></div>
+          <div>
+            <span class="topic-tag">Composição do produto</span>
+            <div class="imgslot"><span class="ic">▣</span>Foto do produto / materiais<small>inserir imagem</small></div>
+          </div>
+          <div>
+            <span class="topic-tag">Processo produtivo · Controle de qualidade</span>
+            <div class="imgslot"><span class="ic">▣</span>Foto da produção em andamento<small>inserir imagem</small></div>
+          </div>
+          <div>
+            <span class="topic-tag">Relacionamento com fornecedores</span>
+            <div class="imgslot"><span class="ic">▣</span>Foto / registro de fornecedores<small>inserir imagem</small></div>
+          </div>
+          <div>
+            <span class="topic-tag">Quantidade total produzida</span>
+            <div class="imgslot"><span class="ic">▣</span>Foto do estoque / produto final<small>inserir imagem</small></div>
+          </div>
         </div>
-        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Produção</p>
       </div>
     </section>
 
-    <!-- 6. SUSTENTABILIDADE (placeholder) -->
+    <!-- 6. SUSTENTABILIDADE -->
     <section class="slide" data-accent="azul">
       <span class="blob b2"></span><span class="blob b3"></span>
       <div class="stage">
-        <span class="eyebrow">Sustentabilidade</span>
+        <span class="eyebrow">Sustentabilidade · Beatriz Hoffmann</span>
         <h2>Impacto consciente</h2>
         <div class="grid g3">
-          <div class="card"><div class="label">Conscientização do grupo</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis.</p></div>
-          <div class="card"><div class="label">Destinação de resíduos</div><p class="ph">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p></div>
-          <div class="card"><div class="label">Capitalismo consciente</div><p class="ph">Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus porta ac consectetur.</p></div>
+          <div class="card sust-card">
+            <div class="label">Conscientização & Upcycling</div>
+            <p>Promovemos a conscientização do grupo sobre consumo responsável, mostrando como o <b>upcycling</b> permite ressignificar roupas e tecidos que seriam descartados, transformando-os em novos produtos.</p>
+          </div>
+          <div class="card sust-card">
+            <div class="label">Destinação de resíduos</div>
+            <p>Incentivamos a destinação correta de todos os resíduos gerados ao longo da produção, reduzindo o desperdício e o impacto ambiental.</p>
+          </div>
+          <div class="card sust-card">
+            <div class="label">Capitalismo consciente</div>
+            <p>Aplicamos princípios do Capitalismo Consciente, conciliando empreendedorismo, responsabilidade ambiental e impacto social positivo.</p>
+          </div>
         </div>
-        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Sustentabilidade</p>
+        <div class="donate-row">
+          <div class="donate-chip">🤍 Doação ao Lar Santo Antônio dos Excepcionais</div>
+          <div class="donate-chip">🤍 Doação ao Instituto do Câncer Infantil</div>
+        </div>
       </div>
     </section>
 
-    <!-- 7. MARKETING (placeholder) -->
+    <!-- 7. MARKETING · Vendas e Margem -->
     <section class="slide" data-accent="rosa">
       <span class="blob b1"></span><span class="blob b2"></span>
       <div class="stage">
-        <span class="eyebrow">Marketing</span>
-        <h2>Como vendemos</h2>
-        <div class="grid g2">
-          <div class="card"><div class="label">Preço de venda · Margem de lucro</div><p class="ph">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare.</p></div>
-          <div class="card"><div class="label">Estratégias & promoções</div><p class="ph">Cum sociis natoque penatibus et magnis dis parturient montes nascetur ridiculus mus.</p></div>
-          <div class="card"><div class="label">Ranking de vendedores</div><p class="ph">Maecenas sed diam eget risus varius blandit sit amet non magna.</p></div>
-          <div class="card"><div class="label">Principais clientes · Metas</div><p class="ph">Duis mollis est non commodo luctus nisi erat porttitor ligula eget lacinia.</p></div>
+        <span class="eyebrow">Marketing · Como vendemos</span>
+        <h2>Estratégia que sustentou o resultado</h2>
+        <div class="figrow g3" style="display:grid">
+          <div class="stat"><div class="k">Preço de venda</div><div class="fig rosa">R$ 40,00</div><div class="note">por unidade</div></div>
+          <div class="stat"><div class="k">Custo de produção</div><div class="fig rosa">R$ 14,00</div><div class="note">por unidade</div></div>
+          <div class="stat"><div class="k">Margem</div><div class="fig pos">R$ 26,00</div><div class="note">65% sobre o custo</div></div>
         </div>
-        <p class="muted" style="margin-top:18px;font-weight:600">→ A preencher pela Diretoria de Marketing</p>
+        <div class="figrow g2" style="display:grid;margin-top:16px">
+          <div class="stat"><div class="k">Meta de vendas (2,5× o capital)</div><div class="fig rosa">R$ 3.600</div></div>
+          <div class="stat"><div class="k">Resultado</div><div class="fig pos">R$ 9.200</div><div class="note">230 unidades · superamos a meta em 2,5×</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7b. MARKETING · Ranking e Clientes -->
+    <section class="slide" data-accent="rosa">
+      <span class="blob b1"></span><span class="blob b3"></span>
+      <div class="stage">
+        <span class="eyebrow">Marketing · Ranking & Clientes</span>
+        <h2>Nossos maiores vendedores</h2>
+        <div class="podium">
+          <div class="pod p3">
+            <div class="who">Manuela Schutt</div><div class="units">29 unidades</div>
+            <div class="bar">3º</div>
+          </div>
+          <div class="pod p1">
+            <div class="who">Isabella Richter 🏆</div><div class="units">78 unidades</div>
+            <div class="bar">1º</div>
+          </div>
+          <div class="pod p2">
+            <div class="who">Rafael Magri</div><div class="units">31 unidades</div>
+            <div class="bar">2º</div>
+          </div>
+        </div>
+        <div class="mkt-stats">
+          <div class="stat"><div class="k">Destaque na Feira do Iguatemi</div><div class="fig rosa">111 / 230</div><div class="note">quase metade das vendas em uma feira</div></div>
+          <div class="stat"><div class="k">Público principal</div><div class="fig rosa" style="font-size:1.3rem">Mulheres adultas & crianças</div></div>
+          <div class="stat"><div class="k">Canal principal</div><div class="fig rosa" style="font-size:1.3rem">Instagram · constância</div></div>
+        </div>
       </div>
     </section>
 
